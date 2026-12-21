@@ -18,6 +18,9 @@ for(const id of ['a','b','owner'])db.prepare('INSERT INTO gx_sessions VALUES(?,?
 db.exec("INSERT INTO Leads(reference,service) VALUES('A','GST'); INSERT INTO gx_cases(ref,subject) VALUES('A','a')");
 assert.equal((await (await get('/gx-api/dashboard','b')).json()).rows.length,0);
 assert.equal((await (await get('/gx-api/dashboard','owner')).json()).rows.length,1);
+assert.equal((await (await get('/gx-api/dashboard?filter=nonexistent','owner')).json()).rows.length,0);
+assert.equal((await (await get('/gx-api/dashboard?filter=GST','owner')).json()).rows.length,1);
+assert.equal((await get('/gx-api/login','',JSON.stringify({credential:'not-a-token'}))).status,503);
 const file='/gx-api/file?ref=A';
 assert.equal((await get(file,'b','%PDF-test')).status,404);
 assert.equal((await get(file,'a','invalid')).status,400);
